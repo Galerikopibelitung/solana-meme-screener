@@ -1,0 +1,49 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+  functions = "netlify/functions"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# ====================================================================
+# SCHEDULED FUNCTION — Auto scan token setiap 5 menit
+# Netlify Scheduled Functions berjalan otomatis sesuai cron.
+# ====================================================================
+[functions."scan-tokens"]
+  schedule = "*/5 * * * *"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@supabase/supabase-js", "node-fetch"]
+
+# ====================================================================
+# API REDIRECTS — supaya frontend bisa panggil /api/xxx
+# yang otomatis diarahkan ke Netlify Functions
+# ====================================================================
+[[redirects]]
+  from = "/api/get-tokens"
+  to = "/.netlify/functions/get-tokens"
+  status = 200
+
+[[redirects]]
+  from = "/api/scan-tokens"
+  to = "/.netlify/functions/scan-tokens"
+  status = 200
+
+[[redirects]]
+  from = "/api/stats"
+  to = "/.netlify/functions/stats"
+  status = 200
+
+[[redirects]]
+  from = "/api/telegram-webhook"
+  to = "/.netlify/functions/telegram-webhook"
+  status = 200
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Headers = "Content-Type"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"

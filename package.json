@@ -1,0 +1,28 @@
+{
+  "name": "solana-meme-screener",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solana Meme Coin Screener - Premium dashboard untuk scan token meme Solana baru dengan AI scoring & Telegram alert.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "node-fetch": "^2.7.0",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.7",
+    "@netlify/functions": "^2.8.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
